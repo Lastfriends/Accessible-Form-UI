@@ -1,0 +1,167 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Figtree", system-ui, sans-serif;
+  color: #111;
+  background: #fff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 910px;
+  border: 2px solid #1a1a1a;
+  border-radius: 40px;
+  padding: 56px 40px 48px 74px;
+  display: grid;
+  grid-template-columns: 390px 1fr;
+  column-gap: 82px;
+  align-items: start;
+}
+
+/* ---------- Form ---------- */
+.field { margin-bottom: 20px; }
+
+label {
+  display: block;
+  font-size: 25px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.input-wrap { position: relative; }
+
+input {
+  width: 100%;
+  height: 60px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 25px;
+  color: #111;
+  background: #fff;
+  border: 2px solid #1a1a1a;
+  border-radius: 12px;
+  outline: none;
+}
+input::placeholder { color: #cfd2d6; }
+input:focus { box-shadow: 0 0 0 3px rgba(0,0,0,.12); }
+
+.field.error input { border-color: #e03131; color: #e03131; }
+.field.error input:focus { box-shadow: 0 0 0 3px rgba(224,49,49,.18); }
+.error-text {
+  color: #e03131;
+  font-size: 19px;
+  margin: 14px 0 0 5px;
+}
+.field.error { margin-bottom: 34px; }
+
+.has-toggle input { padding-right: 56px; }
+.toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.toggle svg { width: 30px; height: 30px; }
+
+.submit {
+  margin-top: 14px;
+  width: 375px;
+  max-width: 100%;
+  height: 72px;
+  font: inherit;
+  font-size: 26px;
+  font-weight: 500;
+  color: #fff;
+  background: #000;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.submit:hover { background: #222; }
+
+/* ---------- Right column ---------- */
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.ring { position: relative; width: 156px; height: 156px; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .track { fill: none; stroke: #868e96; stroke-width: 4; }
+.ring .bar {
+  fill: none;
+  stroke: #000;
+  stroke-width: 5;
+  stroke-linecap: round;
+  /* circumference = 2 * PI * 72 = 452.39 ; 65% remaining offset = 158.34 */
+  stroke-dasharray: 452.39;
+  stroke-dashoffset: 158.34;
+  /* draw counter-clockwise so the dark part sits on the left, as in the picture */
+  transform: scaleY(-1);
+  transform-origin: center;
+}
+.ring span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: "Gochi Hand", "Comic Sans MS", cursive;
+  font-size: 40px;
+  letter-spacing: 2px;
+}
+
+.side h2 {
+  font-size: 25px;
+  font-weight: 500;
+  margin: 36px 0 34px;
+  text-align: center;
+}
+
+.checklist {
+  width: 100%;
+  min-height: 378px;
+  background: #e4e4e4;
+  border-radius: 36px;
+  padding: 38px 16px 38px 38px;
+  list-style: none;
+}
+.checklist li {
+  font-size: 20px;
+  line-height: 1;
+  margin-bottom: 19px;
+  white-space: nowrap;
+}
+.checklist li.done {
+  color: #868e96;
+  text-decoration: line-through;
+}
+/* strike-through line extends slightly past the text, like the picture */
+.checklist li.done::before,
+.checklist li.done::after { content: "\00a0"; text-decoration: line-through; }
+.checklist li.done { margin-left: -8px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 860px) {
+  .card {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+    padding: 36px 24px;
+    border-radius: 28px;
+  }
+  .submit { width: 100%; }
+  .checklist li { white-space: normal; }
+}

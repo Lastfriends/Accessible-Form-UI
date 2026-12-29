@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Update Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="card">
+  <form novalidate>
+    <div class="field">
+      <label for="name">Full Name</label>
+      <input id="name" type="text" placeholder="What should we call you?">
+    </div>
+
+    <div class="field error">
+      <label for="email">Email</label>
+      <input id="email" type="email" value="john@doe.com" aria-invalid="true" aria-describedby="email-error">
+      <p class="error-text" id="email-error">Email is already taken</p>
+    </div>
+
+    <div class="field">
+      <label for="password">Enter Password</label>
+      <div class="input-wrap has-toggle">
+        <input id="password" type="password" placeholder="xxxxxxxx">
+        <button type="button" class="toggle" aria-label="Show password" data-target="password">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 5C6.5 5 2.6 9.2 1.3 11.4a1.2 1.2 0 0 0 0 1.2C2.6 14.8 6.5 19 12 19s9.4-4.2 10.7-6.4a1.2 1.2 0 0 0 0-1.2C21.4 9.2 17.5 5 12 5Z"/><circle cx="12" cy="12" r="4.2" fill="#fff"/><circle cx="12" cy="12" r="2.4" fill="#000"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="confirm">Confirm Password</label>
+      <div class="input-wrap has-toggle">
+        <input id="confirm" type="password" placeholder="xxxxxxxx">
+        <button type="button" class="toggle" aria-label="Show password" data-target="confirm">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 5C6.5 5 2.6 9.2 1.3 11.4a1.2 1.2 0 0 0 0 1.2C2.6 14.8 6.5 19 12 19s9.4-4.2 10.7-6.4a1.2 1.2 0 0 0 0-1.2C21.4 9.2 17.5 5 12 5Z"/><circle cx="12" cy="12" r="4.2" fill="#fff"/><circle cx="12" cy="12" r="2.4" fill="#000"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <button type="submit" class="submit">Update Profile</button>
+  </form>
+
+  <aside class="side">
+    <div class="ring" role="img" aria-label="Profile 65% complete">
+      <svg viewBox="0 0 156 156">
+        <circle class="track" cx="78" cy="78" r="72"/>
+        <circle class="bar" cx="78" cy="78" r="72"/>
+      </svg>
+      <span>65%</span>
+    </div>
+
+    <h2>Profile Completeness</h2>
+
+    <ul class="checklist">
+      <li class="done">Create Account</li>
+      <li class="done">Update Roadmap Progress</li>
+      <li class="done">Setup Public Profile</li>
+      <li>Complete your first project</li>
+      <li>Invite your Friends</li>
+    </ul>
+  </aside>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
